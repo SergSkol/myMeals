@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "setup": "integrated",
+  "languages": [
+    "JavaScript/TypeScript"
+  ],
+  "stacks": [
+    "Node.js"
+  ],
+  "markers": [
+    "package.json"
+  ],
+  "packageName": "JS-capstone-project",
+  "suggestedRun": "npm start",
+  "suggestedTest": "npm test",
+  "createdAt": "2026-12-16T09:35:54.335Z",
+  "tool": "xgrok"
+}
