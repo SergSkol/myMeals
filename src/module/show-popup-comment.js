@@ -1,9 +1,11 @@
 import addNewComment from './add-new-comment.js';
 import showCommentsList from './show-comments.js';
+import { createYouTubeSection } from './youtube-video.js';
 
 async function showPopupComment(id) {
   const response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
   const data = await response.json();
+  const mealData = data.meals[0];
 
   const mainSection = document.querySelector('header');
   const meal = document.createElement('div');
@@ -22,11 +24,11 @@ async function showPopupComment(id) {
   meal.appendChild(div);
 
   const img = document.createElement('img');
-  img.src = `${data.meals[0].strMealThumb}`;
+  img.src = `${mealData.strMealThumb}`;
   div.appendChild(img);
 
   const p1 = document.createElement('h2');
-  p1.textContent = `${data.meals[0].strMeal}`;
+  p1.textContent = `${mealData.strMeal}`;
   meal.appendChild(p1);
 
   const IngredientsDiv = document.createElement('div');
@@ -36,18 +38,20 @@ async function showPopupComment(id) {
   const Ingredients = document.createElement('ul');
   IngredientsDiv.appendChild(Ingredients);
 
-  for (let i = 9; i < 29; i += 1) {
-    const value = Object.values(data.meals[0])[i];
-    if (value !== '') {
+  for (let i = 1; i <= 20; i += 1) {
+    const value = mealData[`strIngredient${i}`];
+    if (value && value.trim() !== '') {
+      const ingredientName = value.trim();
       const IngredientsItems1 = document.createElement('li');
       Ingredients.appendChild(IngredientsItems1);
 
       const imgIngredients1 = document.createElement('img');
-      imgIngredients1.src = `https://www.themealdb.com/images/ingredients/${value}.png`;
+      imgIngredients1.src = `https://www.themealdb.com/images/ingredients/${encodeURIComponent(ingredientName)}.png`;
+      imgIngredients1.alt = ingredientName;
       IngredientsItems1.appendChild(imgIngredients1);
 
       const IngredientsName1 = document.createElement('h3');
-      IngredientsName1.textContent = value;
+      IngredientsName1.textContent = ingredientName;
       IngredientsItems1.appendChild(IngredientsName1);
     }
   }
@@ -57,7 +61,7 @@ async function showPopupComment(id) {
   meal.appendChild(Category);
 
   const CategorySpan1 = document.createElement('span');
-  CategorySpan1.textContent = data.meals[0].strCategory;
+  CategorySpan1.textContent = mealData.strCategory;
   Category.appendChild(CategorySpan1);
 
   const Area = document.createElement('h4');
@@ -65,12 +69,17 @@ async function showPopupComment(id) {
   meal.appendChild(Area);
 
   const CategorySpan2 = document.createElement('span');
-  CategorySpan2.textContent = data.meals[0].strArea;
+  CategorySpan2.textContent = mealData.strArea;
   Area.appendChild(CategorySpan2);
 
   const d = document.createElement('p');
-  d.textContent = `${data.meals[0].strInstructions}`;
+  d.textContent = `${mealData.strInstructions}`;
   meal.appendChild(d);
+
+  const youtubeSection = createYouTubeSection(mealData.strYoutube, mealData.strMeal);
+  if (youtubeSection) {
+    meal.appendChild(youtubeSection);
+  }
 
   // Comments
   const commentsContainer = document.createElement('div');

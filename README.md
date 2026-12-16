@@ -115,7 +115,10 @@ Install all the dependencys required for the website, by using the command below
 
 ### Usage
 
-For making changes to the project you should clone the project.
+```sh
+  cd myMeals
+  npm start
+```
 
 ### Run tests
 
@@ -137,7 +140,7 @@ If you like to deploy the website to the github pages please follow the link her
 👤 **Sergiy Shkolnik**
 - GitHub: [@SergSkol](https://github.com/SergSkol)
 - Twitter: [@sps676](https://twitter.com/sps676)
-- LinkedIn: [LinkedIn](https://www.linkedin.com/in/sergiy-shkolnik-7801a53/)
+- LinkedIn: [LinkedIn](https://www.linkedin.com/in/sergskol)
 
 <!-- FUTURE FEATURES -->
 

@@ -59,7 +59,7 @@ async function getData(filter = '') {
 
     const button = document.createElement('button');
     button.id = data.meals[i].idMeal;
-    button.innerHTML = 'Comment';
+    button.innerHTML = 'Details';
     list.appendChild(button);
 
     listSection.append(list);
